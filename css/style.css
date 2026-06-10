@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#sceneName {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 16px;
+    border-radius: 8px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+#controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+#prevBtn, #nextBtn {
+    padding: 8px 20px;
+    font-size: 16px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#prevBtn:hover, #nextBtn:hover {
+    background: #ff6b35;
+    color: #000;
+}
+
+#prevBtn:active, #nextBtn:active {
+    transform: scale(0.95);
+}
+
+#prevBtn:disabled, #nextBtn:disabled {
+    background: rgba(100, 100, 100, 0.5);
+    cursor: not-allowed;
+}
+
+#hotspotsContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+}
+
+.hotspot {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 68, 68, 0.9);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s ease;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 50px;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.hotspot::before {
+    content: '👉';
+    color: #fff;
+    font-size: 24px;
+}
+
+.hotspot:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.hotspot:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.hotspot-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    font-size: 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+    pointer-events: none;
+}
+
+.hotspot:hover .hotspot-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hotspot-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 768px) {
+    #sceneName {
+        top: 15px;
+        left: 15px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    #controls {
+        bottom: 20px;
+    }
+
+    #prevBtn, #nextBtn {
+        padding: 10px 24px;
+        font-size: 14px;
+        min-width: 80px;
+    }
+
+    .hotspot {
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+        line-height: 56px;
+    }
+
+    .hotspot::before {
+        font-size: 28px;
+    }
+}
